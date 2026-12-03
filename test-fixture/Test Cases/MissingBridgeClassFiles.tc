@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>Deletes the bridge's compiled classes mid-test. See test-fixture/README.md.</description>
+   <name>MissingBridgeClassFiles</name>
+   <tag></tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>0fe52951-b4b0-4ec1-b38c-adc9c7ecfd95</testCaseGuid>
+</TestCaseEntity>

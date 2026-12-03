@@ -409,7 +409,7 @@ See [`LICENSE.md`](LICENSE.md) — **read it before distributing this package** 
 
 <br><br>
 
-**Allure-Katalon Bridge `v2.1.1`** · Built by [**Monty Bagati**](https://www.linkedin.com/in/monty-bagati-90454626/)  
+**Allure-Katalon Bridge `v2.1.2`** · Built by [**Monty Bagati**](https://www.linkedin.com/in/monty-bagati-90454626/)  
 <sub>Apache License 2.0 · Copyright 2026 Monty Bagati · Bundled Allure jars © Qameta Software (Apache 2.0)</sub>
 
 </div>
