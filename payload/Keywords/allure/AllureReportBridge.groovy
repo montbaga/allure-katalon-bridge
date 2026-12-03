@@ -87,8 +87,49 @@ class AllureReportBridge {
         return folder?.trim() ? new File(folder) : null
     }
 
+    private static volatile boolean bridgeClassesPreloaded = false
+
+    /**
+     * Loads every class in this package up front. Groovy compiles each
+     * closure to its own .class file in bin/keyword/allure/ and the JVM
+     * loads it on first use. If Katalon rewrites bin/ mid-run (parallel
+     * collections with an ISOLATED_PROCESS suite), a closure first used
+     * after that throws NoClassDefFoundError and the result is lost.
+     * No closures in here, so this method only needs its own class.
+     */
+    private static void preloadBridgeClasses() {
+        if (bridgeClassesPreloaded) {
+            return
+        }
+        bridgeClassesPreloaded = true
+        try {
+            ClassLoader loader = AllureReportBridge.class.getClassLoader()
+            URL self = AllureReportBridge.class.getResource('AllureReportBridge.class')
+            if (loader == null || self == null || self.getProtocol() != 'file') {
+                return
+            }
+            File[] files = new File(self.toURI()).getParentFile().listFiles()
+            if (files == null) {
+                return
+            }
+            String pkg = AllureReportBridge.class.getPackage()?.getName() ?: 'allure'
+            for (File f : files) {
+                String name = f.getName()
+                if (!name.endsWith('.class')) {
+                    continue
+                }
+                try {
+                    Class.forName(pkg + '.' + name.substring(0, name.length() - 6), false, loader)
+                } catch (Throwable ignored) {
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
     static void startSuite(TestSuiteContext testSuiteContext) {
         try {
+            preloadBridgeClasses()
             // before the isEnabled() check, so ALLURE_ENABLED=false reaches parallel test cases too
             try {
                 AllureConfig.saveEnvironment(currentRunDir() ?: reportFolderOrNull())
@@ -184,6 +225,7 @@ class AllureReportBridge {
 
     static void finishSuite(TestSuiteContext testSuiteContext) {
         try {
+            preloadBridgeClasses()
             if (!AllureConfig.isEnabled()) {
                 return
             }
@@ -217,8 +259,9 @@ class AllureReportBridge {
             if (isFinalSuite) {
                 generateHtmlReport(resultsDir, suiteName)
             }
-        } catch (Throwable ignored) {
+        } catch (Throwable t) {
             // never fail the suite because of reporting
+            logger.logWarning("[Allure] Failed to finish suite reporting: ${t}")
         }
     }
 
@@ -1319,6 +1362,7 @@ class AllureReportBridge {
 
     static void startTestCase(TestCaseContext testCaseContext) {
         try {
+            preloadBridgeClasses()
             if (!AllureConfig.isEnabled()) {
                 return
             }

@@ -154,6 +154,42 @@ jobs:
           # names both failed to grep. Size plus the result-file count
           # check above are what actually confirm this ran correctly.
 
+      # Runs after the kzissues checks because it starts a fresh
+      # allure-results/. See test-fixture/README.md.
+      - name: Run MissingBridgeClassFiles (regression suite)
+        if: always()
+        continue-on-error: true
+        uses: katalon-studio/katalon-studio-github-action@v4.0
+        with:
+          version: ${{ github.event.inputs.katalon_version || '11.4.0' }}
+          projectPath: '${{ github.workspace }}/test-fixture'
+          args: '-noSplash -retry=0 -testSuitePath="Test Suites/MissingBridgeClassFiles" -browserType="Chrome" -executionProfile="default" -apiKey=${{ secrets.KATALON_API_KEY }} -reportFolder="${{ github.workspace }}/test-fixture/Reports"'
+
+      - name: Validate the bridge survived its classes being deleted
+        if: always()
+        shell: bash
+        run: |
+          RESULTS_DIR="test-fixture/allure-results"
+          FILES=$(find "$RESULTS_DIR" -name "*-result.json" 2>/dev/null)
+          COUNT=$(printf '%s\n' "$FILES" | grep -c . || true)
+          echo "Found $COUNT result file(s), expected 1."
+          if [ "$COUNT" != "1" ]; then
+            echo "The test case's result was lost."
+            exit 1
+          fi
+          STATUS=$(node -e 'console.log(require(require("path").resolve(process.argv[1])).status)' "$FILES")
+          echo "Result status: $STATUS"
+          if [ "$STATUS" != "passed" ]; then
+            echo "The test case failed, so the class files may not have been deleted. See its Katalon log."
+            exit 1
+          fi
+          REPORT_FILE=$(find test-fixture/allure-report -name "*MissingBridgeClassFiles*.html" 2>/dev/null | head -1)
+          if [ -z "$REPORT_FILE" ]; then
+            echo "No Allure report was generated for the regression run."
+            exit 1
+          fi
+          echo "Report file: $REPORT_FILE"
+
       - name: Publish Katalon report folder
         if: always()
         uses: actions/upload-artifact@v4

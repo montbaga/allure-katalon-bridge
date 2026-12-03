@@ -14,3 +14,8 @@ development: two suites run twice with different browsers, one suite
 inside a nested folder, one API-only suite, and one WebUI suite, the same
 shape that has caught real bugs before (report misnaming on nested suites,
 a report-folder-resolution issue on Windows CI).
+
+`Test Suites/MissingBridgeClassFiles` is a separate regression test, run
+after `kzissues`. Its test case deletes the bridge's compiled classes
+(`bin/keyword/allure/`) mid-test, and the workflow checks that the result
+and the report still exist. Keep it out of `kzissues`.
