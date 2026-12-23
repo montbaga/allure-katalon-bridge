@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use allure-katalon-bridge, please cite the paper below."
+title: "allure-katalon-bridge"
+type: software
+authors:
+  - family-names: Bagati
+    given-names: Monty
+repository-code: "https://github.com/montbaga/allure-katalon-bridge"
+url: "https://www.npmjs.com/package/allure-katalon-bridge"
+license: Apache-2.0
+version: 2.1.2
+date-released: 2026-12-03
+keywords:
+  - Allure Report
+  - Katalon Studio
+  - test reporting
+  - test automation
+  - test listeners
+  - continuous integration
+preferred-citation:
+  type: article
+  status: preprint
+  title: "Reporting Without a Plugin: Allure Reports for Katalon Studio Through Test Listeners, Checked Daily on Three Operating Systems"
+  authors:
+    - family-names: Bagati
+      given-names: Monty
+  year: 2026
+  month: 12
+  doi: 10.13140/RG.2.2.11689.22881
+  url: "https://doi.org/10.13140/RG.2.2.11689.22881"
+  publisher:
+    name: ResearchGate

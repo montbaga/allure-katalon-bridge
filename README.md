@@ -387,6 +387,16 @@ See [`LICENSE.md`](LICENSE.md) — **read it before distributing this package** 
 
 ---
 
+## Cite this work
+
+If allure-katalon-bridge helps your research, please cite the paper:
+
+> Bagati, M. (2026). *Reporting Without a Plugin: Allure Reports for Katalon Studio Through Test Listeners, Checked Daily on Three Operating Systems.* Preprint. https://doi.org/10.13140/RG.2.2.11689.22881
+
+GitHub's **Cite this repository** button (on the right of the repository page) gives the same reference in APA and BibTeX.
+
+---
+
 ## Let's talk
 
 <div align="center">
